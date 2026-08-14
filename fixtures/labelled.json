@@ -1,0 +1,202 @@
+{
+  "window": {"start": "2026-08-08", "end": "2026-08-14"},
+  "note": "Hand-written strands with the right answer written down before the code ran. Every boundary in classify.py has a case on each side of it.",
+  "cases": [
+    {
+      "name": "merged, and a run recorded it working",
+      "expect": "done",
+      "why": "landing plus a passing run in the window is the strongest pair of signals available",
+      "landed": true, "is_default": false, "merged_day": "2026-08-10",
+      "covered": true, "ok_in_window": true,
+      "commits": [["2026-08-09", "add CSV export"], ["2026-08-10", "export: handle empty rows"]]
+    },
+    {
+      "name": "landed on the default branch, run log covers it, no passing run",
+      "expect": "touched",
+      "why": "the log knows this repository and has nothing good to say about the week, so landing alone is a claim with no corroboration",
+      "landed": true, "is_default": true,
+      "covered": true, "ok_in_window": false,
+      "commits": [["2026-08-11", "parse dates in the importer"], ["2026-08-12", "importer: fix an off by one"]]
+    },
+    {
+      "name": "landed on the default branch, no run log covers it",
+      "expect": "done",
+      "why": "silence from a log that has never heard of the repository is not evidence of anything",
+      "landed": true, "is_default": true,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-13", "write up the migration notes"]]
+    },
+    {
+      "name": "a passing run in the log, but dated before the window",
+      "expect": "touched",
+      "why": "an old green run says nothing about this week's commits",
+      "landed": true, "is_default": true,
+      "covered": true, "ok_in_window": false,
+      "commits": [["2026-08-12", "rewrite the storage layer"]]
+    },
+    {
+      "name": "unmerged, last commit on the final day",
+      "expect": "in-flight",
+      "why": "age 0 is inside the active window, so nothing is judged",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-14", "polish: tighten the readme wording"]]
+    },
+    {
+      "name": "unmerged, last commit one day before the window closed",
+      "expect": "in-flight",
+      "why": "age 1 is still under the two day threshold",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-12", "start the new parser"], ["2026-08-13", "parser: handle quotes"]]
+    },
+    {
+      "name": "unmerged, sustained, exactly at the threshold",
+      "expect": "stalled",
+      "why": "age 2 is the first day that counts as cold, and two commits over two days is sustained",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-11", "start the new parser"], ["2026-08-12", "parser: handle quotes"]]
+    },
+    {
+      "name": "unmerged, cold, one commit",
+      "expect": "touched",
+      "why": "one commit is not sustained effort however cold it is",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-12", "sketch the queue interface"]]
+    },
+    {
+      "name": "unmerged, cold, three commits all on one day",
+      "expect": "touched",
+      "why": "an afternoon is not a week of effort, and the day count is what separates them",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-09", "spike the layout"], ["2026-08-09", "spike: try flexbox"], ["2026-08-09", "spike: try grid"]]
+    },
+    {
+      "name": "unmerged, cold, two days, but every commit says work in progress",
+      "expect": "touched",
+      "why": "commits that announce themselves as unfinished do not count towards sustained effort",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-09", "wip: try websockets"], ["2026-08-10", "WIP checkpoint before lunch"]]
+    },
+    {
+      "name": "unmerged, cold, one provisional commit and one real one",
+      "expect": "touched",
+      "why": "dropping the provisional commit leaves one real commit on one day, which is not sustained",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-09", "wip: sketch the client"], ["2026-08-10", "client: send the handshake"]]
+    },
+    {
+      "name": "unmerged, cold, four real commits over three days",
+      "expect": "stalled",
+      "why": "this is what a week of real work that stopped looks like",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-08", "begin the migration"], ["2026-08-08", "migration: add the shim"], ["2026-08-09", "migration: backfill"], ["2026-08-10", "migration: drop the old table"]]
+    },
+    {
+      "name": "scaffolded and never returned to",
+      "expect": "touched",
+      "why": "a project that exists and has never been worked on is the clearest case of touched",
+      "landed": true, "is_default": true, "lone_strand": true,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-09", "scaffold delta"]]
+    },
+    {
+      "name": "scaffolded, then actually worked on",
+      "expect": "done",
+      "why": "the scaffold rule must not fire once a real commit follows",
+      "landed": true, "is_default": true, "lone_strand": true,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-09", "initial commit"], ["2026-08-10", "add the ingest command"]]
+    },
+    {
+      "name": "scaffolded, and a run recorded it working",
+      "expect": "done",
+      "why": "a recorded passing run outranks the shape of the commit message",
+      "landed": true, "is_default": true, "lone_strand": true,
+      "covered": true, "ok_in_window": true,
+      "commits": [["2026-08-09", "scaffold epsilon"]]
+    },
+    {
+      "name": "scaffolded, but it is not the only strand in the repository",
+      "expect": "done",
+      "why": "a scaffold commit beside other work in the same repository is a starting point rather than an abandoned project",
+      "landed": true, "is_default": true, "lone_strand": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-09", "scaffold docs"]]
+    },
+    {
+      "name": "landed and then reverted in the same window",
+      "expect": "touched",
+      "why": "work that was undone before the week ended did not get done",
+      "landed": true, "is_default": true,
+      "covered": false, "ok_in_window": false,
+      "reverted": ["add a cache layer"],
+      "commits": [["2026-08-10", "add a cache layer"], ["2026-08-12", "Revert \"add a cache layer\""]]
+    },
+    {
+      "name": "a revert of something that is not in this strand",
+      "expect": "done",
+      "why": "somebody else's revert must not mark this work undone",
+      "landed": true, "is_default": true,
+      "covered": false, "ok_in_window": false,
+      "reverted": ["some other change"],
+      "commits": [["2026-08-10", "add a cache layer"]]
+    },
+    {
+      "name": "two commits landed, only one of them reverted",
+      "expect": "done",
+      "why": "a partial revert leaves real work standing",
+      "landed": true, "is_default": true,
+      "covered": false, "ok_in_window": false,
+      "reverted": ["add a cache layer"],
+      "commits": [["2026-08-10", "add a cache layer"], ["2026-08-11", "add the metrics endpoint"], ["2026-08-12", "Revert \"add a cache layer\""]]
+    },
+    {
+      "name": "uncommitted changes only",
+      "expect": "touched",
+      "why": "files edited and never committed are the purest form of touched",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [],
+      "uncommitted": ["src/app.py", "scratch/notes.md"]
+    },
+    {
+      "name": "nothing at all",
+      "expect": "none",
+      "why": "an empty strand is dropped rather than reported as anything",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": []
+    },
+    {
+      "name": "a commit on the first day of the window",
+      "expect": "touched",
+      "why": "the window start is inclusive, and a commit six days cold with nothing behind it is touched",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-08", "try a different renderer"]]
+    },
+    {
+      "name": "merged, run log covers the repository, nothing passed",
+      "expect": "touched",
+      "why": "merging is not evidence that it works when the log that watches this repository says nothing passed",
+      "landed": true, "is_default": false, "merged_day": "2026-08-11",
+      "covered": true, "ok_in_window": false,
+      "commits": [["2026-08-10", "add the export button"], ["2026-08-11", "export: wire up the handler"]]
+    },
+    {
+      "name": "unmerged and warm even though it is one provisional commit",
+      "expect": "in-flight",
+      "why": "still moving outranks every judgement, because a week is not over for work that is still going",
+      "landed": false, "is_default": false,
+      "covered": false, "ok_in_window": false,
+      "commits": [["2026-08-14", "wip: first pass"]]
+    }
+  ]
+}
