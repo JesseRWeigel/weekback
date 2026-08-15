@@ -149,8 +149,9 @@ def working_tree(path: str, window: Window) -> list[Change]:
         except OSError:
             continue
         day = _dt.datetime.fromtimestamp(stamp, _dt.timezone.utc).date().isoformat()
+        change = Change(status=status, path=name, day=day)
         if window.contains(day):
-            changes.append(Change(status=status, path=name, day=day))
+            changes.append(change)
     return sorted(changes, key=lambda c: (c.day, c.path))
 
 

@@ -148,7 +148,11 @@ def build_beta(root: str) -> None:
     repo = new_repo(root, "beta")
     write(repo, "README.md", "# beta\n")
     commit(repo, "2026-07-02", "initial commit")
+    # The day before the window opens. Present so that the date filter on commits has
+    # something to filter that the git query itself does not already exclude.
     write(repo, "src/importer.py", "def parse(row):\n    return row\n")
+    commit(repo, "2026-08-07", "importer: rename the module")
+    write(repo, "src/importer.py", "def parse(row):\n    return row  # dates next\n")
     commit(repo, "2026-08-11", "parse dates in the importer")
     write(repo, "src/importer.py", "def parse(row):\n    return row[1:]\n")
     commit(repo, "2026-08-12", "importer: fix an off by one")
