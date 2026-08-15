@@ -1,0 +1,18 @@
+{
+  "note": "One real run, recorded by hand from the output. Nothing in the test suite depends on it: it describes one machine on one day and could not be reproduced anywhere else. It is here because a tool like this is worth nothing until it has been pointed at a real week.",
+  "ran_on": "2026-08-14",
+  "window": {"start": "2026-08-08", "end": "2026-08-14"},
+  "roots": "two directories of git repositories on the author's workstation",
+  "repositories_scanned": 131,
+  "repositories_with_activity": 21,
+  "commits": 100,
+  "strands": 21,
+  "counts": {"done": 19, "stalled": 0, "touched": 2, "in-flight": 0},
+  "landed_on_default_branch": 20,
+  "unmerged_branches": 1,
+  "findings": [
+    "Twenty of twenty-one strands were committed straight to a default branch. The merged against unmerged test, which is the usual way to tell finished work from abandoned work, could only speak about one strand in the whole week.",
+    "With no long lived branches there is nothing for the stalled bucket to hold, so it stayed empty. On this workspace the run log does the discriminating and git topology does almost none of it.",
+    "One project, vram-oracle, landed 956 lines across 5 files on its default branch. Its run log holds five recorded runs and every one of them exited nonzero. It is the only strand of the week that the evidence refuses to call done."
+  ]
+}

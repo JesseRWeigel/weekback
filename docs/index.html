@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>weekback</title>
+<meta name="description" content="Reconstruct the week from git, run logs, pull requests
+and session titles, and say honestly what finished.">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf8;--fg:#1a1b1d;--muted:#5d626a;--line:#e3e4e7;
+  --card:#fff;--done:#2f7a4f;--stalled:#9a6b12;--touched:#a5453a;--flight:#41608f}
+@media (prefers-color-scheme:dark){:root{--bg:#131416;--fg:#e9e7e3;--muted:#8f959d;
+  --line:#26292d;--card:#191b1e;--done:#6ec38f;--stalled:#d4a441;--touched:#e08a7e;
+  --flight:#89a9d8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);margin:0 0 .4rem;letter-spacing:-.03em}
+h2{font-size:1.1rem;margin:2.4rem 0 .7rem;padding-bottom:.35rem;
+  border-bottom:1px solid var(--line)}
+p{color:var(--muted);max-width:40rem}
+.lede{color:var(--fg);font-size:1.05rem}
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+.scroll{overflow-x:auto}
+th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.v{font-weight:600;white-space:nowrap}
+.done{color:var(--done)}.stalled{color:var(--stalled)}.touched{color:var(--touched)}
+.in-flight{color:var(--flight)}
+ul{color:var(--muted);max-width:40rem;padding-left:1.1rem}
+li{margin:.3rem 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem;
+  overflow-x:auto;font-size:.82rem;line-height:1.5}
+code{background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:.08rem .3rem;font-size:.85em}
+footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+a{color:inherit}
+</style></head><body><main>
+
+<h1>weekback</h1>
+<p class="lede">Every Friday, rebuild the week from what the machine recorded rather than
+from what anybody remembers. Then say which work finished, which stalled, and which was
+opened once and left.</p>
+
+<h2>The distinction is the whole job</h2>
+<p>Counting commits is easy and useless. The useful question is which of them went
+anywhere, and the honest answer has to come out of artefacts: whether a branch reached the
+default branch, whether anything recorded the result being run, whether the last commit
+was three days ago or this morning, whether a file was touched once and never again.</p>
+
+<h2>A week, reconstructed</h2>
+<p>Below is the review of 14 commits across
+5 repositories, built from the fixture in this repository.
+2 done, 2 stalled, 5 touched and never
+finished, 1 still moving.</p>
+<div class="scroll"><table>
+<thead><tr><th>verdict</th><th>strand</th><th>commits</th><th>days</th>
+<th>the evidence that decided it</th></tr></thead>
+<tbody><tr><td class="v done">done</td><td>alpha / feature/export</td><td class="num">2</td><td class="num">2</td><td>a successful run was recorded for this repository in the window</td></tr><tr><td class="v done">done</td><td>gamma / main</td><td class="num">1</td><td class="num">1</td><td>no run log covers this repository, so landing is the only evidence</td></tr><tr><td class="v stalled">stalled</td><td>alpha / feature/audit</td><td class="num">2</td><td class="num">2</td><td>unmerged and cold, after sustained work</td></tr><tr><td class="v stalled">stalled</td><td>alpha / feature/retry</td><td class="num">2</td><td class="num">2</td><td>unmerged and cold, after sustained work</td></tr><tr><td class="v touched">touched</td><td>alpha / (working tree)</td><td class="num">0</td><td class="num">0</td><td>never committed anywhere: scratch/notes.md, src/app.py</td></tr><tr><td class="v touched">touched</td><td>alpha / spike/websocket</td><td class="num">1</td><td class="num">1</td><td>unmerged and cold, every commit says it is provisional</td></tr><tr><td class="v touched">touched</td><td>beta / main</td><td class="num">2</td><td class="num">2</td><td>the run log covers this repository and recorded no successful run in the window, so nothing corroborates that it works</td></tr><tr><td class="v touched">touched</td><td>delta / main</td><td class="num">1</td><td class="num">1</td><td>the only commits here create the project and nothing came back to it</td></tr><tr><td class="v touched">touched</td><td>epsilon / main</td><td class="num">2</td><td class="num">2</td><td>every commit in this strand was reverted inside the same window</td></tr><tr><td class="v in-flight">in-flight</td><td>alpha / feature/polish</td><td class="num">1</td><td class="num">1</td><td>unmerged, and still moving 0 day(s) before the window closed</td></tr></tbody></table></div>
+
+<h2>The criteria</h2>
+<ul><li>A strand is judged only if its last commit is at least 2 days before the window closes. Anything newer is still in flight.</li><li>Effort counts as sustained at 2 or more commits spread over 2 or more distinct days, ignoring commits whose own subject says they are provisional.</li><li>Landing means the commits are reachable from the repository's default branch, by merge or by committing there directly.</li><li>A run log covers a repository once it has ever recorded a run for it. Silence from a covered repository is evidence. Silence from one the log has never heard of is not.</li></ul>
+<p>They are checked against 24 hand-written cases whose answers were written
+down before the code existed, and against a git fixture built from scratch on every run.
+<code>scripts/check_independent.py</code> decides all of them a second time, from
+<code>git merge-base</code> and <code>git rev-list</code>, sharing no code with the
+package.</p>
+
+<h2>What one real week looked like</h2>
+<p>Run on 2026-08-14 over 131 repositories,
+21 of which moved, 100 commits.</p>
+<ul><li>Twenty of twenty-one strands were committed straight to a default branch. The merged against unmerged test, which is the usual way to tell finished work from abandoned work, could only speak about one strand in the whole week.</li><li>With no long lived branches there is nothing for the stalled bucket to hold, so it stayed empty. On this workspace the run log does the discriminating and git topology does almost none of it.</li><li>One project, vram-oracle, landed 956 lines across 5 files on its default branch. Its run log holds five recorded runs and every one of them exited nonzero. It is the only strand of the week that the evidence refuses to call done.</li></ul>
+<p>None of that output is committed here. It names somebody's private directories, and a
+tool for reading them has no business publishing them.</p>
+
+<h2>Using it</h2>
+<pre><code>python3 -m weekback review ~/code --end 2026-08-14 --days 7 \
+  --records runs.jsonl --sessions ~/.claude/projects --pr-json prs.json</code></pre>
+<p>Standard library only. It reads git through a read-only allowlist and never writes to a
+repository it is looking at. Pull requests come from a file you export with
+<code>gh</code> beforehand, so nothing here touches the network.</p>
+
+<footer><a href="https://github.com/JesseRWeigel/weekback">weekback</a> is MIT licensed.
+Generated from the fixture by <code>scripts/build_docs.py</code>; the build fails if this
+page drifts from the code.</footer>
+</main></body></html>
