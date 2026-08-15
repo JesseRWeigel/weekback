@@ -47,7 +47,8 @@ class Topology(Fixture):
 
     def test_branches_are_all_found(self):
         self.assertEqual(
-            ["feature/export", "feature/polish", "feature/retry", "main", "spike/websocket"],
+            ["feature/audit", "feature/export", "feature/polish", "feature/retry",
+             "main", "spike/websocket"],
             sorted(local_branches(self.repo("alpha"))))
 
     def test_merged_branches(self):

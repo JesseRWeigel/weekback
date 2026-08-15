@@ -126,6 +126,14 @@ def build_alpha(root: str) -> None:
     write(repo, "tests/test_retry.py", "def test_retry():\n    assert True\n")
     commit(repo, "2026-08-11", "retry: three attempts with a sleep")
 
+    # Ends exactly on the boundary between still in flight and cold, so that moving the
+    # threshold by one day is visible in the fixture and not only in the corpus.
+    run(repo, "checkout", "-q", "-b", "feature/audit", "main")
+    write(repo, "src/audit.py", "def record(event):\n    pass\n")
+    commit(repo, "2026-08-11", "audit: log the events we already have")
+    write(repo, "src/audit.py", "def record(event):\n    print(event)\n")
+    commit(repo, "2026-08-12", "audit: write them to the log file")
+
     run(repo, "checkout", "-q", "-b", "spike/websocket", "main")
     write(repo, "src/ws.py", "# does not work yet\n")
     commit(repo, "2026-08-09", "wip: try websockets for the live feed")

@@ -27,6 +27,7 @@ WINDOW = Window("2026-08-08", "2026-08-14")
 EXPECTED = {
     ("alpha", "feature/export"): "done",
     ("alpha", "feature/retry"): "stalled",
+    ("alpha", "feature/audit"): "stalled",
     ("alpha", "spike/websocket"): "touched",
     ("alpha", "feature/polish"): "in-flight",
     ("alpha", "(working tree)"): "touched",
@@ -65,7 +66,7 @@ class Verdicts(Fixture):
     def test_the_counts_add_up(self):
         counts = self.data["counts"]
         self.assertEqual(len(self.data["strands"]), sum(counts.values()))
-        self.assertEqual({"done": 2, "stalled": 1, "touched": 5, "in-flight": 1}, counts)
+        self.assertEqual({"done": 2, "stalled": 2, "touched": 5, "in-flight": 1}, counts)
 
     def test_the_reverted_repository_says_why(self):
         entry = next(e for e in self.data["strands"] if e["repo"] == "epsilon")
@@ -92,7 +93,7 @@ class Verdicts(Fixture):
 class Rendering(Fixture):
     def test_every_heading_is_present_with_its_count(self):
         text = render(self.data)
-        for heading, count in (("Done", 2), ("Stalled", 1),
+        for heading, count in (("Done", 2), ("Stalled", 2),
                                ("Touched, never finished", 5), ("Still in flight", 1)):
             self.assertIn(f"## {heading} ({count})", text)
 
@@ -139,7 +140,7 @@ class CommandLine(Fixture):
                                "--end", "2026-08-14", "--format", "json")
         self.assertEqual(0, code)
         blob = json.loads(text)
-        self.assertEqual(9, len(blob["strands"]))
+        self.assertEqual(10, len(blob["strands"]))
 
     def test_thresholds_can_be_moved_from_the_command_line(self):
         _, text = self._run("review", os.path.join(self.root, "repos"),
